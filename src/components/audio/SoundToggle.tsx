@@ -70,17 +70,18 @@ export function SoundSettingsButton({ className }: { className?: string }) {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen(!open)}
-        className="inline-flex min-h-11 items-center gap-2 rounded-full border-[3px] border-grape/40 bg-surface px-4 text-[15px] font-extrabold text-grape-dark hover:border-grape"
+        className="inline-flex min-h-11 items-center gap-2 rounded-full border-[3px] border-grape/40 bg-surface px-4 text-[15px] font-extrabold text-grape-dark hover:border-grape phone:min-h-10 phone:px-3 phone:text-[14px]"
       >
         {anyOn ? <Volume2 size={20} aria-hidden="true" /> : <VolumeX size={20} aria-hidden="true" />}
-        Pengaturan Suara
+        <span className="phone:hidden">Pengaturan Suara</span>
+        <span className="hidden phone:inline">Suara</span>
       </button>
       {open && (
         <div
           id={panelId}
           role="dialog"
           aria-label="Pengaturan suara"
-          className="absolute right-0 top-full z-50 mt-2 w-[340px] rounded-[22px] border-[3px] border-grape/30 bg-surface p-4 text-left shadow-popup animate-pop-in"
+          className="absolute right-0 top-full z-50 mt-2 w-[340px] max-w-[calc(100vw-24px)] rounded-[22px] border-[3px] border-grape/30 bg-surface p-4 text-left shadow-popup animate-pop-in"
         >
           <div className="mb-2 flex items-center justify-between">
             <p className="text-[18px] font-black text-grape-dark">Pengaturan Suara</p>

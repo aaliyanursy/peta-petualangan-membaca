@@ -39,10 +39,16 @@ export const DIGRAPHS: LetterItem[] = [
 export const FOCUS_LETTER_IDS = [...SIMILAR_LETTERS, ...DIGRAPHS].map((item) => item.id);
 
 const letterOptions = ["b", "d", "p", "q"].map((id) => ({ id, label: id }));
+const letterSound = (id: string) => audioAsset(PLANNED_AUDIO.letter(id));
+const wordSound = (word: string) => audioAsset(PLANNED_AUDIO.word(word));
+/** Bunyi yang diperdengarkan di setiap soal ("Yuk dengarkan dan pilih huruf yang tepat ya!"). */
+const LISTEN_LETTER = "Dengarkan bunyinya";
 
 export const STATION1_QUIZ: ChoiceQuestion[] = [
   {
     id: "s1-q1",
+    audioSrc: letterSound("b"),
+    audioLabel: LISTEN_LETTER,
     prompt: "Mana huruf b? Perutnya di kanan bawah.",
     options: letterOptions,
     correctOptionId: "b",
@@ -55,6 +61,8 @@ export const STATION1_QUIZ: ChoiceQuestion[] = [
   },
   {
     id: "s1-q2",
+    audioSrc: letterSound("d"),
+    audioLabel: LISTEN_LETTER,
     prompt: "Mana huruf d? Perutnya di kiri bawah.",
     options: letterOptions,
     correctOptionId: "d",
@@ -67,6 +75,8 @@ export const STATION1_QUIZ: ChoiceQuestion[] = [
   },
   {
     id: "s1-q3",
+    audioSrc: letterSound("p"),
+    audioLabel: LISTEN_LETTER,
     prompt: "Mana huruf p? Tongkatnya turun ke bawah.",
     options: letterOptions,
     correctOptionId: "p",
@@ -79,6 +89,8 @@ export const STATION1_QUIZ: ChoiceQuestion[] = [
   },
   {
     id: "s1-q4",
+    audioSrc: letterSound("q"),
+    audioLabel: LISTEN_LETTER,
     prompt: "Mana huruf q? Perutnya di kiri, tongkatnya ke bawah.",
     options: letterOptions,
     correctOptionId: "q",
@@ -91,6 +103,8 @@ export const STATION1_QUIZ: ChoiceQuestion[] = [
   },
   {
     id: "s1-q5",
+    audioSrc: letterSound("a"),
+    audioLabel: LISTEN_LETTER,
     prompt: "Mana yang huruf vokal?",
     options: [
       { id: "a", label: "a" },
@@ -108,6 +122,8 @@ export const STATION1_QUIZ: ChoiceQuestion[] = [
   },
   {
     id: "s1-q6",
+    audioSrc: wordSound("ngaji"),
+    audioLabel: "Dengarkan katanya",
     prompt: "Kata nga-ji diawali bunyi apa?",
     display: "nga-ji",
     options: [
@@ -124,6 +140,8 @@ export const STATION1_QUIZ: ChoiceQuestion[] = [
   },
   {
     id: "s1-q7",
+    audioSrc: wordSound("nyapu"),
+    audioLabel: "Dengarkan katanya",
     prompt: "Kata nya-pu diawali bunyi apa?",
     display: "nya-pu",
     options: [

@@ -185,7 +185,7 @@ export function RetellBoard({
       aria-labelledby="judul-cerita-ulang"
       className="flex flex-col gap-2 rounded-[26px] border-4 border-grape/40 bg-surface px-4 py-3 shadow-card"
     >
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <h2
           id="judul-cerita-ulang"
           className="flex items-center gap-2 text-h3 font-black text-grape-dark"
@@ -379,7 +379,7 @@ export function RetellBoard({
             >
               Hapus Cerita
             </Button>
-            <p className="min-w-0 flex-1 text-[13px] leading-snug text-muted">
+            <p className="min-w-0 flex-1 text-[13px] leading-snug text-muted phone:order-last phone:basis-full">
               Pemeriksaan sederhana: aplikasi mencari bagian-bagian cerita dari
               kata yang kalian ucapkan atau tulis. Guru tetap menyimak cerita
               kalian.

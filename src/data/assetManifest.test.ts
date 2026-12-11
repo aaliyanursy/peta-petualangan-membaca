@@ -7,6 +7,6 @@ describe("assetManifest", () => {
   it("setiap aset terdaftar benar-benar ada di folder public/", () => {
     const missing = [...AVAILABLE_ASSETS].filter((path) => !existsSync(join(process.cwd(), "public", path)));
     expect(missing).toEqual([]);
-    expect(AVAILABLE_ASSETS.size).toBe(66);
+    expect(AVAILABLE_ASSETS.size).toBe(64);
   });
 });

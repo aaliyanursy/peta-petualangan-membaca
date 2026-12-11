@@ -14,7 +14,8 @@ const SYLLABLES = ["ba", "ju", "cu", "ci", "nga", "ji", "nya", "pu", "se", "hat"
 const WORDS = ["baju", "cuci", "ngaji", "nyapu", "sehat"];
 const VOCABULARY = ["sabun", "halaman", "membantu"];
 const STORY_IDS = ["cerita-rumah-sehat"];
-const NARRATION_KEYS = Object.keys(narration) as NarrationKey[];
+/** Kalimat pemandu yang punya file audio (kalimat bertanda "textOnly" hanya tampil sebagai teks). */
+const NARRATION_KEYS = (Object.keys(narration) as NarrationKey[]).filter((key) => !("textOnly" in narration[key]));
 
 function resolve(path: string): string | undefined {
   if (!AVAILABLE_ASSETS.has(path)) return undefined;
@@ -34,6 +35,13 @@ export const PLANNED_AUDIO = {
   story: (id: string) => `audio/stories/${id}.mp3`,
 } as const;
 
+/** Gambar peta dari klien ("Visualisasi Peta Konsep", Desember 2026), dipakai sebagai Peta Petualangan. */
+const MAP_IMAGE_PATH = "assets/world/peta-konsep.jpg";
+/** Gambar "Struktur Navigasi Media" dari klien (Desember 2026). */
+const NAVIGATION_IMAGE_PATH = "assets/world/struktur-navigasi.jpg";
+/** Latar bersama semua halaman: ilustrasi danau, jalan setapak & rumah dari klien (Desember 2026). */
+const BACKGROUND_IMAGE_PATH = "assets/world/latar-danau.jpg";
+
 export const PLANNED_IMAGES = {
   word: (word: string) => `assets/learning/kata-${word}.svg`,
   story: (id: string) => `assets/learning/${id}.svg`,
@@ -50,7 +58,14 @@ export const AVAILABLE_ASSETS: ReadonlySet<string> = new Set<string>([
   ...WORDS.map(PLANNED_IMAGES.word),
   ...STORY_IDS.map(PLANNED_IMAGES.story),
   ...VOCABULARY.map(PLANNED_IMAGES.vocabulary),
+  MAP_IMAGE_PATH,
+  NAVIGATION_IMAGE_PATH,
+  BACKGROUND_IMAGE_PATH,
 ]);
+
+export const MAP_IMAGE = imageAsset(MAP_IMAGE_PATH);
+export const NAVIGATION_IMAGE = imageAsset(NAVIGATION_IMAGE_PATH);
+export const BACKGROUND_IMAGE = imageAsset(BACKGROUND_IMAGE_PATH);
 
 /**
  * Slot aset dari klien yang BELUM tersedia (CLIENT_REVISION §3). Selama file belum didaftarkan

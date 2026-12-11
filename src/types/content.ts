@@ -25,7 +25,10 @@ export interface ChoiceQuestion {
   display?: string;
   options: ChoiceOption[];
   correctOptionId: string;
-  audioSrc?: string;
+  /** Bunyi yang didengarkan untuk menjawab soal; beberapa file diputar berurutan. */
+  audioSrc?: string | string[];
+  /** Label tombol dengar soal, mis. "Dengarkan bunyinya". */
+  audioLabel?: string;
   feedback: FeedbackContent;
   contentStatus: ContentStatus;
 }

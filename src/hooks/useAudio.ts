@@ -41,9 +41,9 @@ export function useAnswerFeedback() {
     (correct: boolean, voice?: NarrationKey) => {
       const withSfx = settings.getState().effects;
       if (withSfx) sfx.play(correct ? "success" : "retry");
-      if (!voice) return;
+      if (!voice || !guideLine(voice).audioSrc) return;
       const play = () => manager.play(guideLine(voice).audioSrc, `guide:${voice}`, "effect");
-      if (withSfx) setTimeout(play, correct ? 520 : 480);
+      if (withSfx) setTimeout(play, correct ? 1500 : 1350);
       else play();
     },
     [manager, sfx, settings],

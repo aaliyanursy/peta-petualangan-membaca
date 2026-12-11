@@ -87,7 +87,7 @@ export function GuideBubble({
 
   return (
     <div className={cn("flex items-end gap-3", className)}>
-      <Mascot size={size === "lg" ? 120 : 88} mood={mood} className="mascot-float shrink-0" />
+      <Mascot size={size === "lg" ? 120 : 88} mood={mood} className="mascot-float shrink-0 phone:h-auto phone:w-[72px]" />
       <div className="relative mb-3 flex-1 rounded-[24px] border-[3px] border-ocean/40 bg-surface px-5 py-3 shadow-card">
         <span
           aria-hidden="true"

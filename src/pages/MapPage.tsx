@@ -27,14 +27,14 @@ export function MapPage() {
 
   return (
     <AdventureLayout showMapButton={false}>
-      <div className="grid min-h-0 flex-1 grid-cols-1 min-[820px]:grid-cols-[340px_minmax(0,1fr)] gap-4">
+      <div className="grid min-h-0 flex-1 grid-cols-1 phone:flex-none phone:content-start min-[820px]:grid-cols-[250px_minmax(0,1fr)] gap-3">
         <aside className="flex min-h-0 flex-col gap-3">
-          <h1 className="truncate text-[28px] font-black leading-tight text-night">
+          <h1 className="on-scene line-clamp-2 break-words text-[22px] font-black leading-tight text-night">
             Halo, <span className="text-orange-dark">{session?.groupName}</span>! 👋
           </h1>
           <GuideBubble line="peta" autoPlay layout="stack" />
           <ProgressIndicator value={countCompletedStations(progress)} max={STATION_ORDER.length} label="Jumlah pos selesai" caption="Pos yang sudah selesai" />
-          <div className="mt-auto flex flex-col gap-2">
+          <div className="mt-auto flex flex-col gap-2 phone:mt-0">
             {passed ? (
               <ButtonLink to={ROUTES.certificate} size="lg" variant="honey" icon={<Award size={22} aria-hidden="true" />}>
                 Lihat Sertifikat
@@ -46,17 +46,17 @@ export function MapPage() {
                 </ButtonLink>
               )
             )}
-            <div className="grid grid-cols-[1fr_auto] gap-2">
-              <ButtonLink to={ROUTES.guide} variant="grape" className="whitespace-nowrap px-3! text-[16px]!" icon={<BookOpenCheck size={20} aria-hidden="true" />}>
+            <div className="grid grid-cols-1 gap-2">
+              <ButtonLink to={ROUTES.guide} variant="grape" className="whitespace-nowrap px-3!" icon={<BookOpenCheck size={20} aria-hidden="true" />}>
                 Petunjuk & Informasi
               </ButtonLink>
-              <Button variant="secondary" className="px-4!" onClick={() => setSessionOpen(true)} icon={<Settings2 size={20} aria-hidden="true" />}>
+              <Button variant="secondary" onClick={() => setSessionOpen(true)} icon={<Settings2 size={20} aria-hidden="true" />}>
                 Sesi
               </Button>
             </div>
           </div>
         </aside>
-        <div className="flex min-h-0 items-center">
+        <div className="flex min-h-0 items-center phone:block">
           <AdventureMap progress={progress} recommended={passed ? null : recommendedId} />
         </div>
       </div>

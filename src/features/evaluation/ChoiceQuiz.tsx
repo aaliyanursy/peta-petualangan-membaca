@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, RotateCcw, Users } from "lucide-react";
 import { AudioButton } from "../../components/audio/AudioButton";
 import { FeedbackPanel } from "../../components/feedback/FeedbackPanel";
@@ -12,6 +12,8 @@ import type { ChoiceQuestion, NarrationKey } from "../../types/content";
 import { isChoiceCorrect } from "../../utils/answers";
 
 export interface QuizVoice {
+  /** Diputar sekali saat misi dibuka (naskah "Saat Pertanyaan Muncul"). */
+  intro?: NarrationKey;
   correct: NarrationKey;
   incorrect: NarrationKey;
   complete: NarrationKey;
@@ -49,6 +51,15 @@ export function ChoiceQuiz({
 
   const speak = (key: NarrationKey) => audio.play(guideLine(key).audioSrc, `guide:${key}`, "effect");
   const answerFeedback = useAnswerFeedback();
+
+  // Saat misi dibuka: suara pemandu "Saat Pertanyaan Muncul", lalu bunyi soal pertama (jika ada).
+  const firstQuestion = questions[0];
+  useEffect(() => {
+    const intro = voice.intro
+      ? [{ src: guideLine(voice.intro).audioSrc, id: `guide:${voice.intro}`, channel: "effect" as const }]
+      : [];
+    audio.playSequence([...intro, ...questionSounds(firstQuestion)], "material");
+  }, [audio, voice.intro, firstQuestion]);
 
   if (finished) {
     return (
@@ -90,6 +101,8 @@ export function ChoiceQuiz({
     }
     setIndex(index + 1);
     setSelected(null);
+    // Soal berikutnya langsung memperdengarkan bunyinya (tombol dengar tetap ada untuk mengulang).
+    audio.playSequence(questionSounds(questions[index + 1]), "material");
   };
 
   return (
@@ -116,7 +129,13 @@ export function ChoiceQuiz({
           <Users size={18} aria-hidden="true" /> Diskusikan dulu bersama kelompok, lalu pilih satu jawaban.
         </p>
         {question.audioSrc && (
-          <AudioButton src={question.audioSrc} id={`soal:${question.id}`} label="Dengar soal" className="mt-2" />
+          <AudioButton
+            src={question.audioSrc}
+            id={`soal:${question.id}`}
+            label={question.audioLabel ?? "Dengar soal"}
+            text={question.audioLabel ?? "Dengar soal"}
+            className="mt-2"
+          />
         )}
       </div>
       <div
@@ -162,4 +181,11 @@ export function ChoiceQuiz({
       )}
     </div>
   );
+}
+
+/** Daftar bunyi soal untuk diputar berurutan. */
+function questionSounds(question: ChoiceQuestion | undefined): Array<{ src: string; id: string }> {
+  if (!question?.audioSrc) return [];
+  const sources = Array.isArray(question.audioSrc) ? question.audioSrc : [question.audioSrc];
+  return sources.map((src) => ({ src, id: `soal:${question.id}` }));
 }

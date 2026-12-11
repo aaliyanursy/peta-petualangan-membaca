@@ -54,7 +54,7 @@ export function SyllableBuilder({ question, isLast, onSolved, onWrong, onNext }:
           { src: question.audioSrc, id: `word:${question.word}` },
           { src: praise.audioSrc, id: "guide:pos2Benar" },
         ]);
-      if (withSfx) setTimeout(speak, 520);
+      if (withSfx) setTimeout(speak, 1500);
       else speak();
       onSolved();
     } else {

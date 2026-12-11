@@ -58,8 +58,8 @@ export function Stage({ children, className, backdrop }: { children: ReactNode; 
 
   if (scale === null) {
     return (
-      <div className="adventure-bg relative min-h-screen">
-        {backdrop && <div className="absolute inset-0 overflow-hidden">{backdrop}</div>}
+      <div className="adventure-bg relative min-h-screen overflow-x-clip">
+        {backdrop && <div className="pointer-events-none fixed inset-0 overflow-hidden">{backdrop}</div>}
         <div id="stage-root" className={cn("relative flex min-h-screen flex-col", className)}>
           <div className="flex min-h-screen flex-col animate-page-in">{children}</div>
         </div>

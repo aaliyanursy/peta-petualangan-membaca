@@ -1,6 +1,9 @@
 @import "@fontsource-variable/nunito/wght.css";
 @import "tailwindcss";
 
+/* Layar HP/tablet tegak: sama dengan batas Stage (di bawah 820px tata letak mengalir, tidak diskalakan). */
+@custom-variant phone (@media (width < 820px));
+
 /* Design tokens — palet ceria ramah anak (diperbarui dari CLAUDE.md §5.2 atas permintaan pemilik). */
 @theme {
   --color-forest: #2b8a4b;
@@ -216,6 +219,14 @@
     radial-gradient(circle at 6% 70%, rgba(81, 207, 102, 0.3) 0 5px, transparent 6px),
     linear-gradient(180deg, #bfe5ff 0%, #e7f5ff 45%, #fff6dc 100%);
   background-attachment: fixed;
+}
+
+/* Teks yang berdiri langsung di atas gambar latar: diberi papan putih agar tetap jelas dibaca. */
+.on-scene {
+  border-radius: 16px;
+  background-color: rgb(255 254 250 / 0.9);
+  padding: 4px 14px;
+  box-shadow: 0 4px 14px rgb(71 61 46 / 0.12);
 }
 
 /* Judul ala buku cerita: kuning keemasan dengan garis tepi ungu tua. */

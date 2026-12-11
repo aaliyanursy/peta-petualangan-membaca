@@ -31,7 +31,7 @@ export class AudioManager {
   private state: AudioState = { currentId: null, currentSrc: null, status: "idle", effectsMuted: false };
   private listeners = new Set<Listener>();
   private channel: AudioChannel = "material";
-  private queue: Array<{ src: string; id: string }> = [];
+  private queue: Array<{ src: string; id: string; channel: AudioChannel }> = [];
   private readonly createElement: () => AudioElementLike | null;
 
   constructor(createElement?: () => AudioElementLike | null) {
@@ -62,7 +62,7 @@ export class AudioManager {
     });
     element.addEventListener("ended", () => {
       const next = this.queue.shift();
-      if (next) this.start(next.src, next.id, this.channel);
+      if (next) this.start(next.src, next.id, next.channel);
       else this.setState({ status: "ended" });
     });
     element.addEventListener("error", () =>
@@ -72,12 +72,21 @@ export class AudioManager {
     return element;
   }
 
-  /** Memutar beberapa audio berurutan (mis. kata utuh lalu pujian pemandu). */
-  playSequence(items: Array<{ src?: string; id: string }>, channel: AudioChannel = "effect"): boolean {
-    const playable = items.filter((item): item is { src: string; id: string } => Boolean(item.src));
+  /**
+   * Memutar beberapa audio berurutan (mis. kata utuh lalu pujian pemandu). Tiap item boleh
+   * punya kanal sendiri; item kanal "effect" dilewati bila suara pemandu/efek dimatikan.
+   */
+  playSequence(
+    items: Array<{ src?: string; id: string; channel?: AudioChannel }>,
+    channel: AudioChannel = "effect",
+  ): boolean {
+    const playable = items
+      .map((item) => ({ src: item.src, id: item.id, channel: item.channel ?? channel }))
+      .filter((item): item is { src: string; id: string; channel: AudioChannel } => Boolean(item.src))
+      .filter((item) => !(item.channel === "effect" && this.state.effectsMuted));
     const [first, ...rest] = playable;
     if (!first) return false;
-    const started = this.play(first.src, first.id, channel);
+    const started = this.play(first.src, first.id, first.channel);
     if (started) this.queue = rest;
     return started;
   }

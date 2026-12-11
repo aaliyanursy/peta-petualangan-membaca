@@ -3,12 +3,15 @@ import { useAudioManager, useAudioState } from "../../hooks/useAudio";
 import { cn } from "../../utils/cn";
 
 interface AudioButtonProps {
-  src?: string;
+  /** Satu file, atau beberapa file yang diputar berurutan. */
+  src?: string | string[];
   id: string;
   label: string;
   className?: string;
   /** Tampilkan teks "Audio belum tersedia" saat aset belum ada. */
   showUnavailable?: boolean;
+  /** Teks tombol (default "Dengar"). */
+  text?: string;
 }
 
 export function AudioUnavailable({ className, text = "Audio belum tersedia" }: { className?: string; text?: string }) {
@@ -23,10 +26,11 @@ export function AudioUnavailable({ className, text = "Audio belum tersedia" }: {
 }
 
 /** Tombol dengar. Tidak pernah tampil sebagai tombol jika file audio belum tersedia. */
-export function AudioButton({ src, id, label, className, showUnavailable = true }: AudioButtonProps) {
+export function AudioButton({ src, id, label, className, showUnavailable = true, text = "Dengar" }: AudioButtonProps) {
   const manager = useAudioManager();
   const audio = useAudioState();
-  if (!src) return showUnavailable ? <AudioUnavailable className={className} /> : null;
+  const sources = (Array.isArray(src) ? src : [src]).filter((item): item is string => Boolean(item));
+  if (sources.length === 0) return showUnavailable ? <AudioUnavailable className={className} /> : null;
 
   const isCurrent = audio.currentId === id;
   const loading = isCurrent && audio.status === "loading";
@@ -37,7 +41,7 @@ export function AudioButton({ src, id, label, className, showUnavailable = true 
     <span className={cn("inline-flex flex-col items-start gap-1", className)}>
       <button
         type="button"
-        onClick={() => manager.play(src, id)}
+        onClick={() => manager.playSequence(sources.map((item) => ({ src: item, id })), "material")}
         aria-label={label}
         className={cn(
           "inline-flex min-h-11 items-center gap-2 rounded-button border-2 border-sand bg-surface px-4 text-[16px] font-bold hover:border-info",
@@ -45,7 +49,7 @@ export function AudioButton({ src, id, label, className, showUnavailable = true 
         )}
       >
         {loading ? <Loader2 size={20} className="animate-spin" aria-hidden="true" /> : <Volume2 size={20} aria-hidden="true" />}
-        {playing ? "Sedang diputar" : "Dengar"}
+        {playing ? "Sedang diputar" : text}
       </button>
       {failed && (
         <span role="alert" className="text-[14px] font-semibold text-error">

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { BACKGROUND_IMAGE } from "../../data/assetManifest";
 import { Bunting, Butterfly, Cloud, Flower, House, LetterBlock, PineTree, RoundTree } from "./scenery";
 
 /**
@@ -117,7 +118,27 @@ function Horizon({ variant }: { variant: SceneVariant }): ReactNode {
   }
 }
 
+/**
+ * Latar halaman. Semua halaman memakai ilustrasi danau dari klien (Desember 2026); latar SVG
+ * per varian di bawah hanya dipakai bila gambar tidak tersedia.
+ */
 export function SceneBackdrop({ variant = "map", className }: { variant?: SceneVariant; className?: string }) {
+  if (BACKGROUND_IMAGE) {
+    return (
+      <img
+        src={BACKGROUND_IMAGE}
+        alt=""
+        aria-hidden="true"
+        data-scene={variant}
+        decoding="async"
+        className={className ?? "h-full w-full object-cover object-[50%_70%]"}
+      />
+    );
+  }
+  return <SvgBackdrop variant={variant} className={className} />;
+}
+
+function SvgBackdrop({ variant, className }: { variant: SceneVariant; className?: string }) {
   const [skyTop, skyBottom] = SKY[variant];
   const [hillFar, hillNear] = GROUND[variant];
   const id = `scene-${variant}`;

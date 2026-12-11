@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, Rocket, Volume2 } from "lucide-react";
 import { GuideBubble } from "../../components/guide/GuideBubble";
 import { StationShell } from "../../components/layout/StationShell";
@@ -28,6 +28,10 @@ function MissionWords({ onClose }: { onClose: () => void }) {
   const audio = useAudioManager();
   const [current, setCurrent] = useState(0);
   const [finished, setFinished] = useState(false);
+
+  useEffect(() => {
+    audio.play(guideLine("pos2Soal").audioSrc, "guide:pos2Soal", "effect");
+  }, [audio]);
 
   if (finished) {
     return (

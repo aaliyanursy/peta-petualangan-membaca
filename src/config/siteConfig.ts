@@ -66,7 +66,8 @@ export const siteConfig: SiteConfig = {
     nim: "24060072",
     role: null,
     bio: null,
-    avatar: null,
+    // Foto dari klien (11 Des 2026), dipotong persegi untuk bingkai bulat.
+    avatar: "assets/ui/pengembang.jpg",
     institution: null,
   },
   speech: {

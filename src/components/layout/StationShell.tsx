@@ -52,7 +52,7 @@ export function StationShell({ stationId, children, mission }: StationShellProps
       <section
         aria-labelledby="judul-pos"
         className={cn(
-          "mb-3 flex shrink-0 items-center gap-4 rounded-[24px] bg-linear-to-r px-4 py-2 text-white shadow-card",
+          "mb-3 flex shrink-0 flex-wrap items-center gap-4 rounded-[24px] bg-linear-to-r px-4 py-2 text-white shadow-card phone:gap-x-3 phone:gap-y-2 phone:py-3",
           THEME_STYLES[station.theme],
         )}
       >
@@ -61,12 +61,12 @@ export function StationShell({ stationId, children, mission }: StationShellProps
           <span className="text-[26px] font-black leading-none">{station.number}</span>
         </span>
         <div className="min-w-0 flex-1">
-          <h1 id="judul-pos" className="text-[28px] font-black leading-tight [text-shadow:0_3px_0_rgba(0,0,0,0.2)]">
+          <h1 id="judul-pos" className="text-[28px] font-black leading-tight phone:text-[22px] [text-shadow:0_3px_0_rgba(0,0,0,0.2)]">
             {station.title}
           </h1>
           <p className="text-[15px] font-bold opacity-95">{station.intro}</p>
         </div>
-        <ul className="flex flex-wrap justify-end gap-2" aria-label="Misi di pos ini">
+        <ul className="flex flex-wrap justify-end gap-2 phone:w-full phone:justify-start" aria-label="Misi di pos ini">
           {station.requiredActivities.map((activity) => {
             const isDone = done.includes(activity.id);
             return (
@@ -91,15 +91,15 @@ export function StationShell({ stationId, children, mission }: StationShellProps
         </ul>
       </section>
 
-      <div className="grid min-h-0 flex-1 grid-cols-1 min-[820px]:grid-cols-[330px_minmax(0,1fr)] gap-4">
+      <div className="grid min-h-0 flex-1 grid-cols-1 phone:flex-none phone:content-start min-[820px]:grid-cols-[330px_minmax(0,1fr)] gap-4">
         <aside className="flex min-h-0 flex-col gap-2">
           <GuideBubble line={station.explanationKey} autoPlay layout="stack" listenLabel="Dengar Pembahasan" />
           {mission}
-          <nav aria-label="Navigasi pos" className="mt-auto grid grid-cols-[auto_1fr] gap-2">
+          <nav aria-label="Navigasi pos" className="mt-auto phone:mt-1 grid grid-cols-[auto_1fr] gap-2 max-[359px]:grid-cols-1">
             <ButtonLink
               to={prev ? prev.path : ROUTES.map}
               variant="secondary"
-              className="min-h-11 px-2 text-[15px]"
+              className="min-h-11 whitespace-nowrap px-2 text-[15px]"
               icon={<ArrowLeft size={18} aria-hidden="true" />}
             >
               {prev ? `Pos ${prev.number}` : "Peta"}
@@ -108,13 +108,13 @@ export function StationShell({ stationId, children, mission }: StationShellProps
               <ButtonLink
                 to={next.path}
                 variant={completed ? "mission" : "secondary"}
-                className="min-h-11 px-2 text-[15px]"
+                className="min-h-11 whitespace-nowrap px-2 text-[15px]"
                 icon={<ArrowRight size={18} aria-hidden="true" />}
               >
                 Lanjut ke Pos {next.number}
               </ButtonLink>
             ) : (
-              <ButtonLink to={ROUTES.map} variant={completed ? "mission" : "secondary"} className="min-h-11 px-2 text-[15px]" icon={<ArrowRight size={18} aria-hidden="true" />}>
+              <ButtonLink to={ROUTES.map} variant={completed ? "mission" : "secondary"} className="min-h-11 whitespace-nowrap px-2 text-[15px]" icon={<ArrowRight size={18} aria-hidden="true" />}>
                 Ke Peta
               </ButtonLink>
             )}

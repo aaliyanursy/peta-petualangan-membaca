@@ -92,7 +92,7 @@ export function Station1Page() {
       <Modal open={quizOpen} title="Misi Bunyi: Latihan Bunyi" onClose={() => setQuizOpen(false)} accent="coral" size="lg">
         <ChoiceQuiz
           questions={STATION1_QUIZ}
-          voice={{ correct: "pos1Benar", incorrect: "pos1Salah", complete: "pos1Selesai" }}
+          voice={{ intro: "pos1Soal", correct: "pos1Benar", incorrect: "pos1Salah", complete: "pos1Selesai" }}
           largeOptions
           tone="coral"
           onWrongAnswer={() => recordAttempt(STATION)}

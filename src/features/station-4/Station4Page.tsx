@@ -70,7 +70,7 @@ export function Station4Page() {
                 disabled={!canOpen(value)}
                 onClick={() => setStep(value)}
                 className={cn(
-                  "flex min-h-12 items-center justify-center gap-2 rounded-[18px] border-[3px] px-3 text-[16px] font-black",
+                  "flex min-h-12 items-center justify-center gap-2 rounded-[18px] border-[3px] px-3 text-[16px] font-black phone:gap-1 phone:px-1.5 phone:py-1 phone:text-[13px] phone:leading-tight",
                   step === value
                     ? "border-surface bg-grape-dark text-white shadow-[0_4px_0_#45289c]"
                     : "border-grape/30 bg-surface text-grape-dark",
@@ -99,12 +99,12 @@ export function Station4Page() {
         )}
 
         {step === 2 && (
-          <section aria-labelledby="judul-kuis-evaluasi" className="flex flex-1 flex-col gap-3 rounded-[26px] border-4 border-ocean/40 bg-surface p-5 shadow-card">
-            <div className="flex items-center justify-between gap-3">
+          <section aria-labelledby="judul-kuis-evaluasi" className="flex flex-1 flex-col gap-3 rounded-[26px] border-4 border-ocean/40 bg-surface p-5 shadow-card phone:p-3">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 id="judul-kuis-evaluasi" className="text-[22px] font-black text-ocean-dark">
                 Kuis Evaluasi Akhir
               </h2>
-              <ol className="flex gap-2" aria-label="Nomor soal">
+              <ol className="flex flex-wrap gap-2" aria-label="Nomor soal">
                 {EVALUATION_QUIZ.map((item, index) => (
                   <li key={item.id}>
                     <button
@@ -124,8 +124,8 @@ export function Station4Page() {
                 ))}
               </ol>
             </div>
-            <div key={question.id} className="flex flex-1 flex-col justify-center gap-4 rounded-[22px] bg-cream p-5 animate-tab-in">
-              <p id={`eval-${question.id}`} className="text-[26px] font-extrabold leading-snug">
+            <div key={question.id} className="flex flex-1 flex-col justify-center gap-4 rounded-[22px] bg-cream p-5 animate-tab-in phone:p-3">
+              <p id={`eval-${question.id}`} className="text-[26px] font-extrabold leading-snug phone:text-[21px]">
                 {questionIndex + 1}. {question.prompt}
               </p>
               <p className="-mt-2 flex items-center gap-2 text-[16px] font-semibold text-muted">
@@ -145,7 +145,7 @@ export function Station4Page() {
                 ))}
               </div>
             </div>
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <Button
                 variant="secondary"
                 onClick={() => setQuestionIndex(Math.max(0, questionIndex - 1))}
@@ -179,7 +179,7 @@ export function Station4Page() {
         )}
 
         {step === 3 && (
-          <section aria-labelledby="judul-perasaan" className="flex flex-1 flex-col gap-3 rounded-[26px] bg-linear-to-br from-lilac to-peach p-5 shadow-card">
+          <section aria-labelledby="judul-perasaan" className="flex flex-1 flex-col gap-3 rounded-[26px] bg-linear-to-br from-lilac to-peach p-5 shadow-card phone:p-3">
             <h2 id="judul-perasaan" className="text-[22px] font-black text-grape-dark">
               Jurnal Perasaan
             </h2>
@@ -202,7 +202,7 @@ export function Station4Page() {
                 variant="honey"
                 onClick={showScore}
                 disabled={missing.length > 0}
-                className="min-h-14 min-w-80 text-[23px]"
+                className="min-h-14 min-w-80 text-[23px] phone:w-full phone:min-w-0 phone:text-[20px]"
                 icon={<Trophy size={26} aria-hidden="true" />}
               >
                 Lihat Skor & Selesai

@@ -28,7 +28,7 @@ export function AdventureLayout({
     <Stage backdrop={<SceneBackdrop variant={scene} />}>
       {showHeader && <AdventureHeader showMapButton={showMapButton} showReaderTurn={showReaderTurn} />}
       <StorageNotice />
-      <main id="konten" className={cn("relative flex min-h-0 w-full flex-1 flex-col px-6 pb-4 pt-3", className)}>
+      <main id="konten" className={cn("relative flex min-h-0 w-full flex-1 flex-col px-6 pb-4 pt-3 phone:flex-none phone:px-3 phone:pb-6", className)}>
         {children}
       </main>
     </Stage>
