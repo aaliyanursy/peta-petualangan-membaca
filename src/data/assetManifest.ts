@@ -35,12 +35,15 @@ export const PLANNED_AUDIO = {
   story: (id: string) => `audio/stories/${id}.mp3`,
 } as const;
 
-/** Gambar peta dari klien ("Visualisasi Peta Konsep", Desember 2026), dipakai sebagai Peta Petualangan. */
-const MAP_IMAGE_PATH = "assets/world/peta-konsep.jpg";
+/**
+ * Peta Petualangan: jalur empat pos dari klien (18 Desember 2026). Latar hitam gambar asli
+ * dihapus menjadi transparan; papan nama dan status ditimpa label HTML (lihat MAP_IMAGE_SPOTS).
+ */
+const MAP_IMAGE_PATH = "assets/world/peta-pos.webp";
+/** Latar bersama semua halaman: danau & rumah tanpa jalan setapak, dari klien (18 Desember 2026). */
+const BACKGROUND_IMAGE_PATH = "assets/world/latar-danau.jpg";
 /** Gambar "Struktur Navigasi Media" dari klien (Desember 2026). */
 const NAVIGATION_IMAGE_PATH = "assets/world/struktur-navigasi.jpg";
-/** Latar bersama semua halaman: ilustrasi danau, jalan setapak & rumah dari klien (Desember 2026). */
-const BACKGROUND_IMAGE_PATH = "assets/world/latar-danau.jpg";
 
 export const PLANNED_IMAGES = {
   word: (word: string) => `assets/learning/kata-${word}.svg`,

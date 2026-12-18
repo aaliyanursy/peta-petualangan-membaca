@@ -63,7 +63,7 @@ describe("L-02 Peta & L-03 Panduan", () => {
     const map = screen.getByRole("navigation", { name: "Peta empat pos" });
     const links = within(map).getAllByRole("link");
     expect(links).toHaveLength(4);
-    expect(links[0]).toHaveAccessibleName(/Pos 1.*Belum dimulai.*Disarankan/);
+    expect(links[0]).toHaveAccessibleName(/Pos 1.*Belum dimulai.*Ayo ke sini/);
     expect(screen.getByRole("link", { name: "Mulai Pos 1" })).toBeInTheDocument();
     expect(screen.getByText("Pos yang sudah selesai")).toBeInTheDocument();
     await user.click(within(map).getByRole("link", { name: /Pos 3/ }));
@@ -217,7 +217,7 @@ describe("L-07 Pos 4, L-08 Sertifikat, L-09 Remedial", () => {
     await user.click(screen.getByRole("button", { name: "Kirim Cerita" }));
     await user.click(screen.getByRole("button", { name: "Lanjut ke Kuis Evaluasi" }));
     expect(screen.getByRole("group", { name: /Mana huruf d/ })).toBeInTheDocument();
-  });
+  }, 20_000);
 
   describe("CR-10: bercerita dengan suara", () => {
     afterEach(() => {

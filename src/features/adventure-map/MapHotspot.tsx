@@ -1,8 +1,11 @@
-import { CheckCircle2, CircleDashed, Footprints, Sparkles } from "lucide-react";
+import { Check } from "lucide-react";
 import { Link } from "react-router";
+import type { MAP_IMAGE_SPOTS } from "../../data/mapPositions";
 import type { StationDefinition } from "../../types/content";
 import type { StationStatus } from "../../utils/progress";
 import { cn } from "../../utils/cn";
+
+type Spot = (typeof MAP_IMAGE_SPOTS)[keyof typeof MAP_IMAGE_SPOTS];
 
 const statusText: Record<StationStatus, string> = {
   "not-started": "Belum dimulai",
@@ -10,47 +13,84 @@ const statusText: Record<StationStatus, string> = {
   completed: "Selesai",
 };
 
+/** Teks pendek di papan nama: muat di papan dan mudah dibaca anak. */
+function shortStatus(status: StationStatus, recommended: boolean): string | null {
+  if (status === "completed") return "✓ Selesai";
+  if (recommended) return "Ayo ke sini!";
+  if (status === "in-progress") return "Dikerjakan";
+  return null;
+}
+
 interface MapHotspotProps {
   station: StationDefinition;
   status: StationStatus;
   recommended: boolean;
-  area: { left: number; top: number; width: number; height: number };
-  badge: { x: number; y: number };
+  spot: Spot;
 }
 
 /**
- * Pos pada gambar peta klien: pulau pos di gambar menjadi tombol yang bisa diklik. Gambar tidak
- * ditimpa; hanya label status kecil yang ditaruh di atas papan nama.
+ * Satu pos pada gambar peta jalur: lingkaran nomor menjadi tombol bulat besar, dan papan nama di
+ * gambar ditimpa papan HTML (nama pos dari aplikasi + status dengan teks, tidak hanya warna).
+ * Tanpa animasi berulang agar tidak membuat pusing.
  */
-export function MapHotspot({ station, status, recommended, area, badge }: MapHotspotProps) {
-  const StatusIcon = status === "completed" ? CheckCircle2 : status === "in-progress" ? Footprints : CircleDashed;
+export function MapHotspot({ station, status, recommended, spot }: MapHotspotProps) {
+  const { circle, label, color } = spot;
+  const extra = shortStatus(status, recommended);
+  const ariaLabel = `Pos ${station.number}: ${station.title}. ${statusText[status]}${recommended ? ". Ayo ke sini berikutnya" : ""}`;
+
   return (
     <>
       <Link
         to={station.path}
-        style={{ left: `${area.left}%`, top: `${area.top}%`, width: `${area.width}%`, height: `${area.height}%` }}
-        aria-label={`Pos ${station.number}: ${station.title}. ${statusText[status]}${recommended ? ". Disarankan berikutnya" : ""}`}
-        className={cn(
-          "peer absolute rounded-[28px] border-4 border-transparent transition-[border-color,background-color] duration-200",
-          "hover:border-sun hover:bg-white/15",
-          recommended && "border-dashed border-sun/90",
+        aria-label={ariaLabel}
+        style={{ left: `${circle.x}%`, top: `${circle.y}%`, width: `${circle.r * 2}%` }}
+        className="group absolute aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full outline-none focus-visible:ring-[0.6cqw] focus-visible:ring-night"
+      >
+        {/* Cincin sorot: kuning putus-putus untuk pos berikutnya, muncul juga saat disorot mouse. */}
+        <span
+          aria-hidden="true"
+          className={cn(
+            "pointer-events-none absolute -inset-[14%] rounded-full transition-opacity duration-150",
+            recommended
+              ? "border-[0.6cqw] border-sun bg-sun/25 opacity-100 shadow-[0_0_0_0.5cqw_rgba(255,212,59,0.35)]"
+              : "border-[0.45cqw] border-dashed border-sun opacity-0 group-hover:opacity-100",
+          )}
+        />
+        {status === "completed" && (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-[10%] -top-[10%] flex size-[40%] items-center justify-center rounded-full border-[0.3cqw] border-white bg-success-dark text-white shadow-card"
+          >
+            <Check className="size-[70%]" strokeWidth={3.5} />
+          </span>
         )}
-      />
-      <span
+      </Link>
+
+      {/* Papan nama (ikut bisa diklik dengan mouse; untuk pembaca layar cukup tombol lingkaran). */}
+      <Link
+        to={station.path}
+        tabIndex={-1}
         aria-hidden="true"
-        style={{ left: `${badge.x}%`, top: `${badge.y}%` }}
+        style={{
+          left: `${label.x}%`,
+          top: `${label.y}%`,
+          minWidth: `${label.w}%`,
+          minHeight: `${label.h}%`,
+          borderColor: color,
+        }}
         className={cn(
-          "pointer-events-none absolute flex -translate-x-1/2 phone:hidden -translate-y-1/2 items-center gap-1 whitespace-nowrap rounded-full border-2 px-2.5 py-0.5 text-[14px] font-extrabold shadow-card",
-          recommended
-            ? "border-surface bg-berry-dark text-white"
-            : status === "completed"
-              ? "border-surface bg-success-dark text-white"
-              : "border-sun bg-surface text-night",
+          "absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-[1.3cqw] border-[0.4cqw] px-[1.2cqw] py-[0.4cqw] text-center shadow-card transition-transform duration-150 hover:-translate-y-[54%]",
+          recommended ? "bg-[#fff4c2]" : "bg-white",
         )}
       >
-        {recommended ? <Sparkles size={15} /> : <StatusIcon size={15} />}
-        {recommended ? "Disarankan" : statusText[status]}
-      </span>
+        <span className="whitespace-nowrap text-[max(10px,2.35cqw)] font-extrabold leading-tight text-night">
+          {station.shortTitle}
+        </span>
+        <span style={{ color }} className="whitespace-nowrap text-[max(9px,1.8cqw)] font-extrabold leading-tight">
+          Pos {station.number}
+          {extra && <span className={status === "completed" ? "text-success-dark" : "text-night"}> · {extra}</span>}
+        </span>
+      </Link>
     </>
   );
 }
