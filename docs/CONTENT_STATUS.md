@@ -98,3 +98,10 @@
 ### Foto profil pengembang (11 Desember 2026)
 
 - Foto dari klien dipasang di `public/assets/ui/pengembang.jpg` (400×400, dipotong persegi dari foto asli, latar atas diperpanjang sedikit agar kepala tidak terpotong di bingkai bulat). Dipakai di tab Profil (Petunjuk & Informasi) dan di bagian "Dikembangkan oleh" halaman depan. Diatur lewat `siteConfig.owner.avatar`.
+
+### Revisi klien 18 Desember 2026: peta jalur & latar baru
+
+- **Latar semua halaman**: `public/assets/world/latar-danau.jpg` diganti gambar baru dari klien (danau dan rumah, tanpa jalan setapak). Halaman depan tidak diubah selain gambar latarnya.
+- **Peta Petualangan**: gambar peta konsep diganti jalur empat pos dari klien (`public/assets/world/peta-pos.webp`, latar hitam dibuat transparan) yang diletakkan langsung di atas gambar latar.
+  - Lingkaran nomor adalah tombol; pos berikutnya diberi cincin kuning, pos selesai diberi centang hijau, dan status ditulis di papan nama.
+  - Gambar klien menulis Pos 2 "Hutan Huruf"; papan nama memakai "Hutan Suku Kata" agar sama dengan materi.

@@ -131,7 +131,7 @@ export function TableOfContentsPage() {
             <Network size={18} aria-hidden="true" /> Struktur Navigasi
           </Link>
         </div>
-        <ol className="grid min-h-0 flex-1 auto-rows-fr grid-cols-1 gap-2.5 overflow-y-auto p-1 phone:auto-rows-auto phone:overflow-visible min-[820px]:grid-cols-2">
+        <ol className="grid min-h-0 flex-1 auto-rows-[minmax(min-content,1fr)] grid-cols-1 gap-2.5 overflow-y-auto p-1 phone:auto-rows-auto phone:overflow-visible min-[820px]:grid-cols-2">
           {entries.map((entry, index) => {
             const disabled = entry.needsSession && !session;
             const content = (
@@ -145,37 +145,40 @@ export function TableOfContentsPage() {
                   {entry.icon}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[18px] font-black leading-tight text-night">
-                    <span className="text-muted">{index + 1}. </span>
-                    {entry.title}
+                  {/* Status sebaris dengan judul agar penjelasan memakai lebar kartu penuh. */}
+                  <span className="flex items-center justify-between gap-2 phone:flex-wrap phone:gap-y-1">
+                    <span className="text-[18px] font-black leading-tight text-night">
+                      <span className="text-muted">{index + 1}. </span>
+                      {entry.title}
+                    </span>
+                    {entry.status && (
+                      <span
+                        className={cn(
+                          "inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-0.5 text-[14px] font-extrabold",
+                          entry.status === "completed" ? "bg-mist text-success-dark" : "bg-cream text-muted",
+                        )}
+                      >
+                        {entry.status === "completed" ? (
+                          <CheckCircle2 size={16} aria-hidden="true" />
+                        ) : entry.status === "in-progress" ? (
+                          <Footprints size={16} aria-hidden="true" />
+                        ) : (
+                          <CircleDashed size={16} aria-hidden="true" />
+                        )}
+                        {STATUS_TEXT[entry.status]}
+                      </span>
+                    )}
+                    {(disabled || entry.locked) && (
+                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-cream px-2.5 py-0.5 text-[14px] font-extrabold text-muted">
+                        <Lock size={16} aria-hidden="true" /> {disabled ? "Tulis nama dulu" : "Belum terbuka"}
+                      </span>
+                    )}
                   </span>
                   <span className="block text-[15px] leading-snug text-muted">{entry.description}</span>
                 </span>
-                {entry.status && (
-                  <span
-                    className={cn(
-                      "inline-flex shrink-0 items-center gap-1 rounded-full phone:ml-14 px-2.5 py-1 text-[14px] font-extrabold",
-                      entry.status === "completed" ? "bg-mist text-success-dark" : "bg-cream text-muted",
-                    )}
-                  >
-                    {entry.status === "completed" ? (
-                      <CheckCircle2 size={16} aria-hidden="true" />
-                    ) : entry.status === "in-progress" ? (
-                      <Footprints size={16} aria-hidden="true" />
-                    ) : (
-                      <CircleDashed size={16} aria-hidden="true" />
-                    )}
-                    {STATUS_TEXT[entry.status]}
-                  </span>
-                )}
-                {(disabled || entry.locked) && (
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full phone:ml-14 bg-cream px-2.5 py-1 text-[14px] font-extrabold text-muted">
-                    <Lock size={16} aria-hidden="true" /> {disabled ? "Tulis nama dulu" : "Belum terbuka"}
-                  </span>
-                )}
               </>
             );
-            const base = "flex h-full items-center gap-3 rounded-card border-[3px] bg-surface px-4 py-2 shadow-card phone:flex-wrap phone:gap-y-1.5";
+            const base = "flex h-full items-center gap-3 rounded-card border-[3px] bg-surface px-4 py-2 shadow-card";
             return (
               <li key={entry.key}>
                 {disabled ? (

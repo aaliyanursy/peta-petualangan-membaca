@@ -2,7 +2,7 @@
 
 Bahan ajar digital interaktif Bahasa Indonesia untuk SD kelas II (model CIRC, pendekatan *deep learning*: Mindful, Meaningful, Joyful). Satu laptop dipakai bersama oleh satu kelompok berisi 4–5 siswa, didampingi guru.
 
-Instruksi pengembangan utama ada di [CLAUDE.md](CLAUDE.md). Sumber rancangan: [docs/source/bahan-ajar.pdf](docs/source/bahan-ajar.pdf).
+Sumber rancangan: [docs/source/bahan-ajar.pdf](docs/source/bahan-ajar.pdf).
 
 ## Menjalankan
 
